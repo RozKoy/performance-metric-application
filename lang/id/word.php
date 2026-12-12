@@ -13,20 +13,31 @@ return [
     */
 
     // A
-    'account'  => 'Akun',
-    'app_name' => 'Performance Metric',
+    'account'          => 'Akun',
+    'actions'          => 'Aksi',
+    'activate'         => 'Aktifkan',
+    'activate_account' => 'Aktifkan akun',
+    'activating'       => 'Mengaktifkan...',
+    'active'           => 'Aktif',
+    'app_name'         => 'Performance Metric',
 
     // B
     'back_to_sign_in' => 'Kembali ke halaman masuk',
 
     // C
+    'cancel'                       => 'Batal',
+    'clear'                        => 'Hapus filter',
     'close'                        => 'Tutup',
     'confirm_password_placeholder' => 'Masukkan ulang kata sandi baru',
 
     // D
-    'dashboard' => 'Dasbor',
+    'dashboard'   => 'Dasbor',
+    'deactivate'  => 'Nonaktifkan',
+    'delete'      => 'Hapus',
+    'description' => 'Deskripsi',
 
     // E
+    'edit'              => 'Ubah',
     'email'             => 'Email',
     'email_placeholder' => 'anda@contoh.com',
     'expired'           => 'Kedaluwarsa',
@@ -38,43 +49,95 @@ return [
     // H
     'hide_password' => 'Sembunyikan kata sandi',
 
+    // I
+    'inactive' => 'Nonaktif',
+
     // L
     'language' => 'Bahasa',
     'loading'  => 'Memuat...',
+    'locked'   => 'Terkunci',
+
+    // M
+    'management' => 'Manajemen',
 
     // N
+    'name'                     => 'Nama',
     'new_password'             => 'Kata sandi baru',
     'new_password_placeholder' => 'Masukkan kata sandi baru',
+    'next'                     => 'Berikutnya',
 
     // O
     'open_menu' => 'Buka menu',
     'overview'  => 'Ringkasan',
 
     // P
+    'pagination'            => 'Paginasi',
     'password'              => 'Kata sandi',
     'password_confirmation' => 'Konfirmasi kata sandi',
     'password_placeholder'  => 'Masukkan kata sandi Anda',
     'password_requirements' => 'Gunakan minimal 8 karakter.',
-    'profile'               => 'Profil',
+    'permission_groups'     => [
+        // R
+        'roles' => 'Peran',
+
+        // U
+        'users' => 'Pengguna',
+    ],
+    'permission_labels' => [
+        // R
+        'roles' => [
+            'create' => 'Membuat peran',
+            'delete' => 'Menghapus peran',
+            'update' => 'Mengubah peran',
+            'view'   => 'Melihat peran',
+        ],
+
+        // U
+        'users' => [
+            'create' => 'Membuat pengguna',
+            'delete' => 'Menghapus pengguna',
+            'unlock' => 'Membuka kunci pengguna',
+            'update' => 'Mengubah pengguna',
+            'view'   => 'Melihat pengguna',
+        ],
+    ],
+    'permissions' => 'Izin',
+    'previous'    => 'Sebelumnya',
+    'profile'     => 'Profil',
+    'protected'   => 'Dilindungi',
 
     // R
     'remember_me'    => 'Ingat saya',
     'reset_password' => 'Reset kata sandi',
     'resetting'      => 'Mengatur ulang...',
+    'role'           => 'Peran',
+    'roles'          => 'Peran',
 
     // S
-    'security'        => 'Keamanan',
-    'send_reset_link' => 'Kirim tautan reset',
-    'sending'         => 'Mengirim...',
-    'show_password'   => 'Tampilkan kata sandi',
-    'sign_in'         => 'Masuk',
-    'sign_out'        => 'Keluar',
-    'signed_in_as'    => 'Masuk sebagai',
-    'signing_in'      => 'Sedang masuk...',
+    'save'                => 'Simpan',
+    'saving'              => 'Menyimpan...',
+    'search'              => 'Cari',
+    'search_placeholder'  => 'Cari pengguna...',
+    'security'            => 'Keamanan',
+    'select_all'          => 'Pilih semua',
+    'select_all_in_group' => 'Pilih semua dalam grup',
+    'send_reset_link'     => 'Kirim tautan reset',
+    'sending'             => 'Mengirim...',
+    'show_password'       => 'Tampilkan kata sandi',
+    'sign_in'             => 'Masuk',
+    'sign_out'            => 'Keluar',
+    'signed_in_as'        => 'Masuk sebagai',
+    'signing_in'          => 'Sedang masuk...',
+    'status'              => 'Status',
 
     // T
     'theme'        => 'Tema',
     'theme_dark'   => 'Gelap',
     'theme_light'  => 'Terang',
     'theme_system' => 'Sistem',
+
+    // U
+    'unlock' => 'Buka kunci',
+    'user'   => 'Pengguna',
+    'users'  => 'Pengguna',
 ];

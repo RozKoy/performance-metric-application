@@ -13,20 +13,31 @@ return [
     */
 
     // A
-    'account'  => 'Account',
-    'app_name' => 'Performance Metric',
+    'account'          => 'Account',
+    'actions'          => 'Actions',
+    'activate'         => 'Activate',
+    'activate_account' => 'Activate account',
+    'activating'       => 'Activating...',
+    'active'           => 'Active',
+    'app_name'         => 'Performance Metric',
 
     // B
     'back_to_sign_in' => 'Back to sign in',
 
     // C
+    'cancel'                       => 'Cancel',
+    'clear'                        => 'Clear',
     'close'                        => 'Close',
     'confirm_password_placeholder' => 'Re-enter the new password',
 
     // D
-    'dashboard' => 'Dashboard',
+    'dashboard'   => 'Dashboard',
+    'deactivate'  => 'Deactivate',
+    'delete'      => 'Delete',
+    'description' => 'Description',
 
     // E
+    'edit'              => 'Edit',
     'email'             => 'Email',
     'email_placeholder' => 'you@example.com',
     'expired'           => 'Expired',
@@ -38,43 +49,95 @@ return [
     // H
     'hide_password' => 'Hide password',
 
+    // I
+    'inactive' => 'Inactive',
+
     // L
     'language' => 'Language',
     'loading'  => 'Loading...',
+    'locked'   => 'Locked',
+
+    // M
+    'management' => 'Management',
 
     // N
+    'name'                     => 'Name',
     'new_password'             => 'New password',
     'new_password_placeholder' => 'Enter a new password',
+    'next'                     => 'Next',
 
     // O
     'open_menu' => 'Open menu',
     'overview'  => 'Overview',
 
     // P
+    'pagination'            => 'Pagination',
     'password'              => 'Password',
     'password_confirmation' => 'Confirm password',
     'password_placeholder'  => 'Enter your password',
     'password_requirements' => 'Use at least 8 characters.',
-    'profile'               => 'Profile',
+    'permission_groups'     => [
+        // R
+        'roles' => 'Roles',
+
+        // U
+        'users' => 'Users',
+    ],
+    'permission_labels' => [
+        // R
+        'roles' => [
+            'create' => 'Create roles',
+            'delete' => 'Delete roles',
+            'update' => 'Update roles',
+            'view'   => 'View roles',
+        ],
+
+        // U
+        'users' => [
+            'create' => 'Create users',
+            'delete' => 'Delete users',
+            'unlock' => 'Unlock users',
+            'update' => 'Update users',
+            'view'   => 'View users',
+        ],
+    ],
+    'permissions' => 'Permissions',
+    'previous'    => 'Previous',
+    'profile'     => 'Profile',
+    'protected'   => 'Protected',
 
     // R
     'remember_me'    => 'Remember me',
     'reset_password' => 'Reset password',
     'resetting'      => 'Resetting...',
+    'role'           => 'Role',
+    'roles'          => 'Roles',
 
     // S
-    'security'        => 'Security',
-    'send_reset_link' => 'Send reset link',
-    'sending'         => 'Sending...',
-    'show_password'   => 'Show password',
-    'sign_in'         => 'Sign in',
-    'sign_out'        => 'Sign out',
-    'signed_in_as'    => 'Signed in as',
-    'signing_in'      => 'Signing in...',
+    'save'                => 'Save',
+    'saving'              => 'Saving...',
+    'search'              => 'Search',
+    'search_placeholder'  => 'Search users...',
+    'security'            => 'Security',
+    'select_all'          => 'Select all',
+    'select_all_in_group' => 'Select all in group',
+    'send_reset_link'     => 'Send reset link',
+    'sending'             => 'Sending...',
+    'show_password'       => 'Show password',
+    'sign_in'             => 'Sign in',
+    'sign_out'            => 'Sign out',
+    'signed_in_as'        => 'Signed in as',
+    'signing_in'          => 'Signing in...',
+    'status'              => 'Status',
 
     // T
     'theme'        => 'Theme',
     'theme_dark'   => 'Dark',
     'theme_light'  => 'Light',
     'theme_system' => 'System',
+
+    // U
+    'unlock' => 'Unlock',
+    'user'   => 'User',
+    'users'  => 'Users',
 ];

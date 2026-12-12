@@ -2,6 +2,36 @@
 
 > AI-maintained project log. Group entries by date (`YYYY-MM-DD`), newest first. Keep entries factual and never store secrets or private data. See `.ai/RULES.md`.
 
+## 2026-12-12
+
+### RBAC and management menu
+
+- Added a lightweight in-app RBAC layer (no Composer package): `roles`, `permissions`, `permission_role`, and `role_user` tables via `2026_12_12_000000_create_rbac_tables.php`. All keys are UUIDs.
+- Added `App\Models\Role` and `App\Models\Permission`; `User` now has `roles()`, `hasRole()`, `isSuperAdmin()`, `isLastSuperAdmin()`, and `hasPermission()`.
+- Permission slugs live in `App\Support\Permissions` (`roles.view/create/update/delete`, `users.view/create/update/delete/unlock`). `AppServiceProvider` registers one Gate per permission and grants super admins all abilities via `Gate::before()`.
+- Added `RbacSeeder` with three default roles: `super-admin` (protected, protected by slug), `administrator`, and `member`. `DatabaseSeeder` assigns `super-admin` to `test@example.com` idempotently.
+- Added management routes under `/management` with one invokable controller per route under `Web\Management\Roles` and `Web\Management\Users`, matching the existing controller convention.
+- Role management: list, create, edit, delete, and permission assignment. Protected roles cannot be deleted; roles assigned to users cannot be deleted; only super admins can edit the protected super admin role.
+- User management: list/search/paginate, create, edit (optional password change), delete, role assignment, and unlock. Self-deletion, deleting the last super admin, and non-super-admin management of super admins are blocked.
+- Added a header "Management" dropdown (Roles / Users) gated by `roles.view` / `users.view`, plus shared UI components (`badge`, `checkbox`, `select`, `textarea`, custom pagination).
+- Added EN/ID translations for all new words, messages, permissions, and validation attributes.
+- Fixed management checkboxes: Blade directives (`@checked`, `@disabled`) inside `<x-ui.checkbox>` tags prevented the component from compiling, leaving literal tags. `checked` and `disabled` are now component props rendered inside the component view.
+- Verified against local MySQL after explicit user permission: migration and seeder succeeded (3 roles, 9 permissions, `test@example.com` has `super-admin`). HTTP smoke tests passed for role create/update/delete, user create/update/unlock/delete, and a `member` user received 403 on management routes with the menu hidden. `npm run build` and `php artisan view:cache` succeed. `composer test` still fails only on the pre-existing stock `tests/Feature/ExampleTest.php` that expects `/` to return 200.
+
+### Route, model, and account lifecycle refinements
+
+- Split web routes into `routes/web/auth.php`, `routes/web/dashboard.php`, and `routes/web/management.php`; `routes/web.php` keeps the locale and welcome routes and requires the three files.
+- Moved the seeded user out of `DatabaseSeeder` into `database/seeders/UserSeeder.php`; `DatabaseSeeder` now only calls `RbacSeeder` and `UserSeeder`.
+- Standardized all models (`User`, `Role`, `Permission`) to explicitly declare `$table`, `$fillable`, `$hidden`, and `$casts`, including empty arrays where applicable.
+- Added a `users.status` string column (`active` / `inactive`, default `inactive`) via `2026_12_12_010000_add_status_to_users_table.php`, with `User::STATUS_ACTIVE`, `User::STATUS_INACTIVE`, `isActive()`, and `isInactive()`.
+- New users are created inactive with an unusable random password and receive an activation email. Admins no longer set or change passwords from user management; the password fields and related validation were removed.
+- Added account activation via the existing password broker and `password_reset_tokens` table: `activation.show` / `activation.update`, `AccountActivationNotification`, `AccountActivationMail`, and styled activation form/email views. Setting a password activates the account, marks the email verified, clears locks, and deletes other sessions.
+- Login is blocked for inactive accounts with a dedicated message. Locked and inactive are separate states and display as separate badges in the user list.
+- Added a status toggle action (`management.users.status`, guarded by `users.update`) in the user list. Active → inactive just updates status; inactive → active sends a fresh activation link. Admins cannot deactivate their own account.
+- Added "Select all" controls to the user role picker and role permission picker, plus per-group "Select all in group" controls for permission groups. Selection state is managed with Alpine and still falls back to server-rendered checked values.
+- Updated EN/ID words and messages for activation, status, select-all controls, and the revised user-management copy.
+- Verified with local MySQL and `MAIL_MAILER=log` (shell override only; `.env` unchanged): user creation produced an inactive unverified user, activation activated and verified the account, active login worked, deactivation blocked login, reactivation restored access, and role create/delete plus checked-state rendering passed. `composer format`, `php artisan view:cache`, and `php artisan route:list` pass.
+
 ## 2026-12-11
 
 ### UI and rate limiting refinements

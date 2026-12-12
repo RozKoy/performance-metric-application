@@ -18,6 +18,7 @@ return new class () extends Migration {
             $table->string('password');
             $table->rememberToken();
             $table->unsignedTinyInteger('failed_login_attempts')->default(0);
+            $table->string('status', 20)->default('inactive');
 
             $table->timestamp('email_verified_at')->nullable();
             $table->timestamp('locked_at')->nullable();

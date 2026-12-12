@@ -42,6 +42,12 @@ class ActionLoginController extends Controller
             ]);
         }
 
+        if (! $user->isActive()) {
+            throw ValidationException::withMessages([
+                'email' => __('message.auth.login.inactive'),
+            ]);
+        }
+
         Auth::login($user, $request->boolean('remember'));
 
         $user->unlock();

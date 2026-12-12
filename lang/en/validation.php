@@ -227,9 +227,13 @@ return [
     */
 
     'attributes' => [
+        'description'           => 'description',
         'email'                 => 'email address',
+        'name'                  => 'name',
         'password'              => 'password',
         'password_confirmation' => 'password confirmation',
+        'permissions'           => 'permissions',
+        'roles'                 => 'roles',
         'token'                 => 'reset token',
     ],
 

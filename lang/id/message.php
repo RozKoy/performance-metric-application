@@ -14,6 +14,22 @@ return [
 
     // A
     'auth' => [
+        // A
+        'activation' => [
+            // E
+            'expired' => 'Tautan aktivasi ini sudah kedaluwarsa. Minta administrator mengirim tautan baru.',
+
+            // I
+            'invalid_token' => 'Tautan aktivasi ini tidak valid atau sudah kedaluwarsa.',
+
+            // S
+            'subtitle' => 'Buat kata sandi untuk mengaktifkan akun Anda dan masuk.',
+            'success'  => 'Akun Anda telah diaktifkan. Silakan masuk dengan kata sandi baru Anda.',
+
+            // T
+            'title' => 'Aktifkan akun Anda',
+        ],
+
         // F
         'forgot_password' => [
             // S
@@ -64,7 +80,8 @@ return [
         ],
         'login' => [
             // F
-            'failed' => 'Kredensial yang Anda masukkan tidak cocok dengan data kami.',
+            'failed'   => 'Kredensial yang Anda masukkan tidak cocok dengan data kami.',
+            'inactive' => 'Akun ini belum diaktifkan. Gunakan tautan aktivasi yang telah dikirim ke email Anda.',
 
             // S
             'subtitle' => 'Masukkan email dan kata sandi untuk mengakses akun Anda.',
@@ -80,6 +97,28 @@ return [
 
         // M
         'mail' => [
+            // A
+            'activation' => [
+                // A
+                'action' => 'Aktifkan akun',
+
+                // E
+                'expiry' => 'Tautan ini akan kedaluwarsa dalam :minutes menit.',
+
+                // F
+                'fallback' => 'Jika tombol tidak berfungsi, salin dan tempel URL ini ke browser Anda:',
+
+                // G
+                'greeting' => 'Halo :name,',
+
+                // I
+                'ignore' => 'Jika Anda tidak mengharapkan undangan ini, tidak ada tindakan lebih lanjut yang diperlukan.',
+                'intro'  => 'Akun telah dibuat untuk Anda di :app. Atur kata sandi Anda untuk mengaktifkannya.',
+
+                // S
+                'subject' => 'Aktifkan akun :app Anda',
+            ],
+
             // R
             'reset_password' => [
                 // A
@@ -126,6 +165,9 @@ return [
         // L
         'language_updated' => 'Bahasa diperbarui.',
 
+        // P
+        'pagination' => 'Menampilkan :from sampai :to dari :total hasil.',
+
         // U
         'unexpected_error' => 'Terjadi kesalahan. Silakan coba lagi.',
 
@@ -170,5 +212,114 @@ return [
 
         // T
         'title' => 'Dasbor',
+    ],
+
+    // M
+    'management' => [
+        // R
+        'roles' => [
+            // C
+            'create' => [
+                'subtitle' => 'Pilih nama, deskripsi, dan izin yang diberikan oleh peran ini.',
+                'title'    => 'Buat peran',
+            ],
+
+            // D
+            'delete' => [
+                'confirm'   => 'Hapus peran ":name"? Tindakan ini tidak dapat dibatalkan.',
+                'in_use'    => 'Peran ini diberikan kepada :count pengguna. Hapus peran dari pengguna tersebut sebelum menghapusnya.',
+                'protected' => 'Peran ini dilindungi dan tidak dapat dihapus.',
+                'success'   => 'Peran berhasil dihapus.',
+            ],
+
+            // E
+            'edit' => [
+                'forbidden' => 'Hanya super admin yang dapat mengubah peran yang dilindungi ini.',
+                'protected' => 'Peran ini dilindungi. Nama dan deskripsinya dapat diubah, tetapi izinnya tetap.',
+                'subtitle'  => 'Perbarui nama, deskripsi, dan izin peran.',
+                'title'     => 'Ubah peran',
+            ],
+
+            // I
+            'index' => [
+                'description' => 'Tentukan apa yang dapat diakses setiap peran dan siapa yang dapat mengelola ruang kerja Anda.',
+                'empty'       => 'Belum ada peran yang dibuat.',
+                'title'       => 'Manajemen peran',
+            ],
+
+            // P
+            'permissions_hint' => 'Pilih tindakan yang diizinkan untuk peran ini.',
+
+            // S
+            'store' => [
+                'success' => 'Peran berhasil dibuat.',
+            ],
+
+            // U
+            'update' => [
+                'success' => 'Peran berhasil diperbarui.',
+            ],
+        ],
+
+        // U
+        'users' => [
+            // C
+            'create' => [
+                'subtitle' => 'Tambahkan pengguna dan berikan satu atau beberapa peran. Tautan aktivasi akan dikirim melalui email.',
+                'title'    => 'Buat pengguna',
+            ],
+
+            // D
+            'delete' => [
+                'confirm'              => 'Hapus akun :name? Tindakan ini tidak dapat dibatalkan.',
+                'last_super_admin'     => 'Super admin terakhir tidak dapat dihapus.',
+                'self'                 => 'Anda tidak dapat menghapus akun Anda sendiri.',
+                'success'              => 'Pengguna berhasil dihapus.',
+                'super_admin_required' => 'Hanya super admin yang dapat menghapus akun super admin.',
+            ],
+
+            // E
+            'edit' => [
+                'locked_hint' => 'Akun ini sedang terkunci. Buka kuncinya dari daftar pengguna setelah menyimpan perubahan.',
+                'subtitle'    => 'Perbarui detail akun dan peran pengguna ini.',
+                'title'       => 'Ubah pengguna',
+            ],
+
+            // F
+            'form' => [
+                'activation_hint' => 'Pengguna baru dimulai dalam status nonaktif. Kami akan mengirim tautan aktivasi agar mereka dapat membuat kata sandi sendiri.',
+            ],
+
+            // I
+            'index' => [
+                'description' => 'Kelola akun, berikan peran, aktifkan pengguna, dan selesaikan akun yang terkunci.',
+                'empty'       => 'Tidak ada pengguna yang cocok dengan pencarian Anda.',
+                'title'       => 'Manajemen pengguna',
+            ],
+
+            // R
+            'roles_hint' => 'Berikan setidaknya satu peran untuk menentukan apa yang dapat diakses pengguna ini.',
+
+            // S
+            'status' => [
+                'activated'   => 'Pengguna diaktifkan. Tautan aktivasi telah dikirim.',
+                'deactivated' => 'Pengguna dinonaktifkan.',
+                'self'        => 'Anda tidak dapat menonaktifkan akun Anda sendiri.',
+            ],
+            'store' => [
+                'success' => 'Pengguna berhasil dibuat. Tautan aktivasi telah dikirim.',
+            ],
+            'super_admin_required' => 'Hanya super admin yang dapat mengelola peran super admin.',
+
+            // U
+            'unlock' => [
+                'not_locked' => 'Akun ini tidak terkunci.',
+                'success'    => 'Akun berhasil dibuka kuncinya.',
+            ],
+            'update' => [
+                'last_super_admin' => 'Super admin terakhir harus tetap memiliki peran super admin.',
+                'success'          => 'Pengguna berhasil diperbarui.',
+            ],
+        ],
     ],
 ];

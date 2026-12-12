@@ -227,9 +227,13 @@ return [
     */
 
     'attributes' => [
+        'description'           => 'deskripsi',
         'email'                 => 'alamat email',
+        'name'                  => 'nama',
         'password'              => 'kata sandi',
         'password_confirmation' => 'konfirmasi kata sandi',
+        'permissions'           => 'izin',
+        'roles'                 => 'peran',
         'token'                 => 'token reset',
     ],
 

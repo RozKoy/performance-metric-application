@@ -5,10 +5,13 @@ namespace App\Models;
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Database\Factories\UserFactory;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\Password;
 use App\Notifications\ResetPasswordNotification;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
+use App\Notifications\AccountActivationNotification;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class User extends Authenticatable
 {
@@ -23,6 +26,16 @@ class User extends Authenticatable
      * account is locked.
      */
     public const MAX_FAILED_LOGIN_ATTEMPTS = 5;
+
+    /**
+     * The status value for an active account.
+     */
+    public const STATUS_ACTIVE = 'active';
+
+    /**
+     * The status value for an inactive account.
+     */
+    public const STATUS_INACTIVE = 'inactive';
 
     /**
      * The table associated with the model.
@@ -40,6 +53,7 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'status',
     ];
 
     /**
@@ -53,18 +67,74 @@ class User extends Authenticatable
     ];
 
     /**
-     * Get the attributes that should be cast.
+     * The attributes that should be cast.
      *
-     * @return array<string, string>
+     * @var array<string, string>
      */
-    protected function casts(): array
+    protected $casts = [
+        'password'              => 'hashed',
+        'status'                => 'string',
+        'locked_at'             => 'datetime',
+        'email_verified_at'     => 'datetime',
+        'failed_login_attempts' => 'integer',
+    ];
+
+    /**
+     * Get the roles assigned to the user.
+     */
+    public function roles(): BelongsToMany
     {
-        return [
-            'password'              => 'hashed',
-            'locked_at'             => 'datetime',
-            'email_verified_at'     => 'datetime',
-            'failed_login_attempts' => 'integer',
-        ];
+        return $this->belongsToMany(Role::class);
+    }
+
+    /**
+     * Determine if the user has the given role.
+     */
+    public function hasRole(string $slug): bool
+    {
+        return $this->roles->contains('slug', $slug);
+    }
+
+    /**
+     * Determine if the user is a super admin.
+     */
+    public function isSuperAdmin(): bool
+    {
+        return $this->roles->contains(fn (Role $role) => $role->isSuperAdmin());
+    }
+
+    /**
+     * Determine if the user is the only remaining super admin.
+     */
+    public function isLastSuperAdmin(): bool
+    {
+        return $this->isSuperAdmin() && static::query()
+            ->whereHas('roles', fn ($query) => $query->where('slug', Role::SUPER_ADMIN))
+            ->count() <= 1;
+    }
+
+    /**
+     * Determine if the user has the given permission through any of their roles.
+     */
+    public function hasPermission(string $permission): bool
+    {
+        return $this->roles->contains(fn (Role $role) => $role->hasPermission($permission));
+    }
+
+    /**
+     * Determine if the account is active.
+     */
+    public function isActive(): bool
+    {
+        return $this->status === self::STATUS_ACTIVE;
+    }
+
+    /**
+     * Determine if the account is inactive.
+     */
+    public function isInactive(): bool
+    {
+        return $this->status === self::STATUS_INACTIVE;
     }
 
     /**
@@ -107,5 +177,15 @@ class User extends Authenticatable
     public function sendPasswordResetNotification(#[\SensitiveParameter] $token)
     {
         $this->notify(new ResetPasswordNotification($token));
+    }
+
+    /**
+     * Send an account activation notification with a fresh password token.
+     */
+    public function sendAccountActivationNotification(): void
+    {
+        $token = Password::createToken($this);
+
+        $this->notify(new AccountActivationNotification($token));
     }
 }
