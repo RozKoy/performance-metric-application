@@ -62,6 +62,7 @@ return [
 
     // N
     'name'                     => 'Name',
+    'navigation'               => 'Navigation',
     'new_password'             => 'New password',
     'new_password_placeholder' => 'Enter a new password',
     'next'                     => 'Next',

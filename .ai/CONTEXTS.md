@@ -2,6 +2,17 @@
 
 > AI-maintained project log. Group entries by date (`YYYY-MM-DD`), newest first. Keep entries factual and never store secrets or private data. See `.ai/RULES.md`.
 
+## 2026-12-14
+
+### Sidebar navigation
+
+- Replaced the header "Management" dropdown with a left sidebar in `layouts/app.blade.php`.
+- Added `resources/views/components/app-sidebar.blade.php` and `resources/views/components/app-nav-link.blade.php`. The sidebar holds a Dashboard link plus a permission-gated "Management" group (Roles / Users).
+- The sidebar is fixed on desktop (`lg`) and becomes an off-canvas drawer on smaller screens, opened by a header hamburger and closed by the backdrop, its close button, or Escape.
+- The top header now keeps only the brand, language/theme switchers, and the profile/logout dropdown.
+- Added the `navigation` word key to `lang/en/word.php` and `lang/id/word.php`.
+- Verified with `composer format`, `php artisan view:cache`, and `npm run build`.
+
 ## 2026-12-12
 
 ### RBAC and management menu

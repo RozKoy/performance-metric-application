@@ -62,6 +62,7 @@ return [
 
     // N
     'name'                     => 'Nama',
+    'navigation'               => 'Navigasi',
     'new_password'             => 'Kata sandi baru',
     'new_password_placeholder' => 'Masukkan kata sandi baru',
     'next'                     => 'Berikutnya',
