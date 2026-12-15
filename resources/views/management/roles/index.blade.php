@@ -6,10 +6,7 @@
     <div class="space-y-6">
         <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div>
-                <a href="{{ route('dashboard') }}" class="text-muted-foreground hover:text-foreground inline-flex cursor-pointer items-center gap-1.5 text-sm transition-colors">
-                    <x-lucide-arrow-left class="h-4 w-4" />
-                    {{ __('word.dashboard') }}
-                </a>
+                <x-ui.breadcrumb :items="[['label' => __('word.dashboard'), 'url' => route('dashboard')], ['label' => __('word.roles')]]" />
 
                 <h1 class="mt-2 text-2xl font-semibold tracking-tight">
                     {{ __('message.management.roles.index.title') }}
@@ -88,14 +85,13 @@
 
                                         @can(\App\Support\Permissions::ROLES_DELETE)
                                             @if (!$role->is_protected)
-                                                <form action="{{ route('management.roles.destroy', $role) }}" method="POST" onsubmit="return confirm(@js(__('message.management.roles.delete.confirm', ['name' => $role->name])))">
-                                                    @csrf
-                                                    @method('DELETE')
-
-                                                    <x-ui.button type="submit" class="text-destructive hover:bg-destructive/10 hover:text-destructive" variant="ghost" size="icon" :aria-label="__('word.delete')">
-                                                        <x-lucide-trash-2 class="h-4 w-4" />
-                                                    </x-ui.button>
-                                                </form>
+                                                <x-ui.confirm-dialog :action="route('management.roles.destroy', $role)" :title="__('message.management.roles.delete.title')" :message="__('message.management.roles.delete.confirm', ['name' => $role->name])">
+                                                    <x-slot:trigger>
+                                                        <x-ui.button class="text-destructive hover:bg-destructive/10 hover:text-destructive" @click="open = true" variant="ghost" size="icon" :aria-label="__('word.delete')">
+                                                            <x-lucide-trash-2 class="h-4 w-4" />
+                                                        </x-ui.button>
+                                                    </x-slot:trigger>
+                                                </x-ui.confirm-dialog>
                                             @endif
                                         @endcan
                                     </div>

@@ -6,10 +6,7 @@
     <div class="space-y-6">
         <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div>
-                <a href="{{ route('dashboard') }}" class="text-muted-foreground hover:text-foreground inline-flex cursor-pointer items-center gap-1.5 text-sm transition-colors">
-                    <x-lucide-arrow-left class="h-4 w-4" />
-                    {{ __('word.dashboard') }}
-                </a>
+                <x-ui.breadcrumb :items="[['label' => __('word.dashboard'), 'url' => route('dashboard')], ['label' => __('word.users')]]" />
 
                 <h1 class="mt-2 text-2xl font-semibold tracking-tight">
                     {{ __('message.management.users.index.title') }}
@@ -28,14 +25,16 @@
             @endcan
         </div>
 
-        <form class="flex flex-wrap items-center gap-2" action="{{ route('management.users.index') }}" method="GET">
+        <form class="flex flex-wrap items-center gap-2" action="{{ route('management.users.index') }}" x-data="{ submitting: false }" @submit="submitting = true" method="GET">
             <div class="relative w-full sm:max-w-xs">
                 <x-lucide-search class="text-muted-foreground pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2" />
-                <x-ui.input type="text" name="search" class="pl-9" value="{{ $search }}" placeholder="{{ __('word.search_placeholder') }}" />
+                <x-ui.input type="text" name="search" class="pl-9" value="{{ $search }}" placeholder="{{ __('word.search_placeholder') }}" x-bind:readonly="submitting" />
             </div>
 
-            <x-ui.button type="submit" variant="outline">
-                {{ __('word.search') }}
+            <x-ui.button type="submit" class="gap-2" x-bind:disabled="submitting" variant="outline">
+                <x-lucide-loader-circle class="h-4 w-4 animate-spin" x-show="submitting" x-cloak />
+                <span x-show="! submitting">{{ __('word.search') }}</span>
+                <span x-show="submitting" x-cloak>{{ __('word.searching') }}</span>
             </x-ui.button>
 
             @if ($search !== '')
@@ -108,14 +107,15 @@
                                     <div class="flex items-center justify-end gap-1">
                                         @can(\App\Support\Permissions::USERS_UPDATE)
                                             @if (!$user->is(auth()->user()) || $user->isInactive())
-                                                <form action="{{ route('management.users.status', $user) }}" method="POST">
+                                                <form action="{{ route('management.users.status', $user) }}" x-data="{ submitting: false }" @submit="submitting = true" method="POST">
                                                     @csrf
 
-                                                    <x-ui.button type="submit" variant="ghost" size="icon" :aria-label="$user->isActive() ? __('word.deactivate') : __('word.activate')">
+                                                    <x-ui.button type="submit" x-bind:disabled="submitting" variant="ghost" size="icon" :aria-label="$user->isActive() ? __('word.deactivate') : __('word.activate')">
+                                                        <x-lucide-loader-circle class="h-4 w-4 animate-spin" x-show="submitting" x-cloak />
                                                         @if ($user->isActive())
-                                                            <x-lucide-power class="h-4 w-4" />
+                                                            <x-lucide-power class="h-4 w-4" x-show="! submitting" />
                                                         @else
-                                                            <x-lucide-power class="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+                                                            <x-lucide-power class="h-4 w-4 text-emerald-600 dark:text-emerald-400" x-show="! submitting" />
                                                         @endif
                                                     </x-ui.button>
                                                 </form>
@@ -124,11 +124,12 @@
 
                                         @can(\App\Support\Permissions::USERS_UNLOCK)
                                             @if ($user->isLocked())
-                                                <form action="{{ route('management.users.unlock', $user) }}" method="POST">
+                                                <form action="{{ route('management.users.unlock', $user) }}" x-data="{ submitting: false }" @submit="submitting = true" method="POST">
                                                     @csrf
 
-                                                    <x-ui.button type="submit" variant="ghost" size="icon" :aria-label="__('word.unlock')">
-                                                        <x-lucide-lock-open class="h-4 w-4" />
+                                                    <x-ui.button type="submit" x-bind:disabled="submitting" variant="ghost" size="icon" :aria-label="__('word.unlock')">
+                                                        <x-lucide-loader-circle class="h-4 w-4 animate-spin" x-show="submitting" x-cloak />
+                                                        <x-lucide-lock-open class="h-4 w-4" x-show="! submitting" />
                                                     </x-ui.button>
                                                 </form>
                                             @endif
@@ -142,14 +143,13 @@
 
                                         @can(\App\Support\Permissions::USERS_DELETE)
                                             @if (!$user->is(auth()->user()) && !$user->isLastSuperAdmin() && (!$user->isSuperAdmin() || auth()->user()->isSuperAdmin()))
-                                                <form action="{{ route('management.users.destroy', $user) }}" method="POST" onsubmit="return confirm(@js(__('message.management.users.delete.confirm', ['name' => $user->name])))">
-                                                    @csrf
-                                                    @method('DELETE')
-
-                                                    <x-ui.button type="submit" class="text-destructive hover:bg-destructive/10 hover:text-destructive" variant="ghost" size="icon" :aria-label="__('word.delete')">
-                                                        <x-lucide-trash-2 class="h-4 w-4" />
-                                                    </x-ui.button>
-                                                </form>
+                                                <x-ui.confirm-dialog :action="route('management.users.destroy', $user)" :title="__('message.management.users.delete.title')" :message="__('message.management.users.delete.confirm', ['name' => $user->name])">
+                                                    <x-slot:trigger>
+                                                        <x-ui.button class="text-destructive hover:bg-destructive/10 hover:text-destructive" @click="open = true" variant="ghost" size="icon" :aria-label="__('word.delete')">
+                                                            <x-lucide-trash-2 class="h-4 w-4" />
+                                                        </x-ui.button>
+                                                    </x-slot:trigger>
+                                                </x-ui.confirm-dialog>
                                             @endif
                                         @endcan
                                     </div>

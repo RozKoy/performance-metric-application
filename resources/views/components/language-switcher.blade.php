@@ -5,7 +5,7 @@
 
 <x-ui.dropdown width="w-52">
     <x-slot:trigger>
-        <x-ui.button class="text-muted-foreground gap-2" x-bind:aria-label="'{{ __('word.language') }}'" @click="open = ! open" variant="ghost" size="sm">
+        <x-ui.button class="text-muted-foreground gap-2" @click="open = ! open" :aria-label="__('word.language')" variant="ghost" size="sm">
             <x-lucide-languages class="h-4 w-4" />
             <span class="hidden sm:inline">{{ $currentLabel }}</span>
             <x-lucide-chevron-down class="h-3.5 w-3.5" />

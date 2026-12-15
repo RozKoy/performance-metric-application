@@ -39,6 +39,7 @@ class ActionUserUpdateController extends Controller
         ]);
 
         $user->roles()->sync($validated['roles']);
+        $user->units()->sync($validated['units'] ?? []);
 
         return redirect()
             ->route('management.users.index')

@@ -2,6 +2,33 @@
 
 > AI-maintained project log. Group entries by date (`YYYY-MM-DD`), newest first. Keep entries factual and never store secrets or private data. See `.ai/RULES.md`.
 
+## 2026-12-15
+
+### Unit management
+
+- Added `unit_levels`, `units`, and `unit_user` via `2026_12_15_000000_create_unit_tables.php`. Both entity tables use UUID keys, unique `code`, audit columns (`created_by` / `updated_by` / `deleted_by`, nullable FKs to users with `nullOnDelete`), timestamps, and soft deletes.
+- `units` also has a required `unit_level_id` and a nullable self-referencing `parent_id` for free-form hierarchy. `unit_levels` has `position` for ordering. `unit_user` is the many-to-many pivot.
+- Added `App\Models\Unit` and `App\Models\UnitLevel`; `Unit` has `level()`, `parent()`, `children()`, `users()`, an `orderedByLevel()` scope, and `descendantIds()` for cycle prevention. `User` now has `units()`.
+- Added `unit_levels.*` and `units.*` permissions to `Permissions::grouped()`, plus sidebar links for Units and Unit levels gated by the view permissions.
+- Added management CRUD routes, invokable controllers, requests, and views for both entities. Units support search/pagination, level and parent assignment, and member assignment. User create/edit forms also assign units.
+- Unit deletion is blocked while members or child units are assigned; unit level deletion is blocked while active units reference it. Both use soft deletes and fill `deleted_by`. Parent cycles are rejected and the edit form excludes self/descendants from parent options.
+- Added `UnitLevelSeeder` (Department, Sub-department, Division, Team) and wired it into `DatabaseSeeder`.
+- Added EN/ID translations and validation attributes.
+- Verified with local MySQL after permission: migration, seeders, and HTTP smoke tests passed for page rendering, level/unit CRUD, audit columns, member sync in both directions, soft deletes, delete blocking, cycle validation, and 403 responses for a member user. `composer format`, `php artisan view:cache`, `php artisan route:list --name=management`, and `npm run build` pass. `composer test` was not run.
+- Existing `administrator` roles only receive permissions when the role is first seeded, so new permissions must be assigned manually (or a fresh seed used) on existing databases. Unit and level codes remain unique even after soft deletion.
+
+### Unit management UX refinements
+
+- Reordered the Management sidebar to Units, Unit levels, Users, Roles.
+- Added `resources/views/components/ui/breadcrumb.blade.php` and replaced the dashboard/back links on the dashboard, management index/create/edit pages with breadcrumbs. The component uses `items` entries of `label` and optional `url`.
+- Added `window.tooltipLayer` in `resources/js/bootstrap.js` and `<x-ui.tooltip-layer />` in `layouts/base.blade.php` for a fixed, viewport-clamped tooltip layer. `x-ui.button` auto-wires `data-tooltip` from `aria-label` for `size="icon"` buttons (with an optional `tooltip` prop override); raw icon-only buttons in `password-input` and `toast-stack` set `data-tooltip` directly.
+- Added a `required` prop to `x-ui.label` and `x-ui.field` that renders a red `*`, and applied it to required auth and management form fields.
+- Added Alpine `submitting` loading states (spinner, label swap, disabled submit, readonly inputs) to management forms, search/status/unlock forms, logout actions, and the shared confirm dialog.
+- Added `resources/views/components/ui/confirm-dialog.blade.php`, a reusable Alpine delete confirmation modal teleported to `body` with a loading confirm button. Replaced native `confirm()` delete forms on the roles, users, units, and unit-levels index pages.
+- Added `UnitSeeder` with sample Operations/Finance departments, Engineering sub-department, Platform division, and Core Platform team, registered after `UnitLevelSeeder` in `DatabaseSeeder`.
+- Added EN/ID translations for breadcrumbs, loading states, and delete dialog titles.
+- Verified with `composer format`, `php artisan view:cache`, and `npm.cmd run build`. No database changes were made for this follow-up.
+
 ## 2026-12-14
 
 ### Sidebar navigation

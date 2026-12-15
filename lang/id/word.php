@@ -23,17 +23,20 @@ return [
 
     // B
     'back_to_sign_in' => 'Kembali ke halaman masuk',
+    'breadcrumb'      => 'Jejak navigasi',
 
     // C
     'cancel'                       => 'Batal',
     'clear'                        => 'Hapus filter',
     'close'                        => 'Tutup',
+    'code'                         => 'Kode',
     'confirm_password_placeholder' => 'Masukkan ulang kata sandi baru',
 
     // D
     'dashboard'   => 'Dasbor',
     'deactivate'  => 'Nonaktifkan',
     'delete'      => 'Hapus',
+    'deleting'    => 'Menghapus...',
     'description' => 'Deskripsi',
 
     // E
@@ -54,11 +57,13 @@ return [
 
     // L
     'language' => 'Bahasa',
+    'level'    => 'Tingkat',
     'loading'  => 'Memuat...',
     'locked'   => 'Terkunci',
 
     // M
     'management' => 'Manajemen',
+    'members'    => 'Anggota',
 
     // N
     'name'                     => 'Nama',
@@ -66,6 +71,7 @@ return [
     'new_password'             => 'Kata sandi baru',
     'new_password_placeholder' => 'Masukkan kata sandi baru',
     'next'                     => 'Berikutnya',
+    'no_parent'                => 'Tanpa induk',
 
     // O
     'open_menu' => 'Buka menu',
@@ -73,6 +79,7 @@ return [
 
     // P
     'pagination'            => 'Paginasi',
+    'parent_unit'           => 'Unit induk',
     'password'              => 'Kata sandi',
     'password_confirmation' => 'Konfirmasi kata sandi',
     'password_placeholder'  => 'Masukkan kata sandi Anda',
@@ -82,7 +89,9 @@ return [
         'roles' => 'Peran',
 
         // U
-        'users' => 'Pengguna',
+        'unit_levels' => 'Tingkat unit',
+        'units'       => 'Unit',
+        'users'       => 'Pengguna',
     ],
     'permission_labels' => [
         // R
@@ -94,6 +103,18 @@ return [
         ],
 
         // U
+        'unit_levels' => [
+            'create' => 'Membuat tingkat unit',
+            'delete' => 'Menghapus tingkat unit',
+            'update' => 'Mengubah tingkat unit',
+            'view'   => 'Melihat tingkat unit',
+        ],
+        'units' => [
+            'create' => 'Membuat unit',
+            'delete' => 'Menghapus unit',
+            'update' => 'Mengubah unit',
+            'view'   => 'Melihat unit',
+        ],
         'users' => [
             'create' => 'Membuat pengguna',
             'delete' => 'Menghapus pengguna',
@@ -103,6 +124,7 @@ return [
         ],
     ],
     'permissions' => 'Izin',
+    'position'    => 'Urutan',
     'previous'    => 'Sebelumnya',
     'profile'     => 'Profil',
     'protected'   => 'Dilindungi',
@@ -115,21 +137,24 @@ return [
     'roles'          => 'Peran',
 
     // S
-    'save'                => 'Simpan',
-    'saving'              => 'Menyimpan...',
-    'search'              => 'Cari',
-    'search_placeholder'  => 'Cari pengguna...',
-    'security'            => 'Keamanan',
-    'select_all'          => 'Pilih semua',
-    'select_all_in_group' => 'Pilih semua dalam grup',
-    'send_reset_link'     => 'Kirim tautan reset',
-    'sending'             => 'Mengirim...',
-    'show_password'       => 'Tampilkan kata sandi',
-    'sign_in'             => 'Masuk',
-    'sign_out'            => 'Keluar',
-    'signed_in_as'        => 'Masuk sebagai',
-    'signing_in'          => 'Sedang masuk...',
-    'status'              => 'Status',
+    'save'                     => 'Simpan',
+    'saving'                   => 'Menyimpan...',
+    'search'                   => 'Cari',
+    'search_placeholder'       => 'Cari pengguna...',
+    'search_units_placeholder' => 'Cari unit berdasarkan kode atau nama...',
+    'searching'                => 'Mencari...',
+    'security'                 => 'Keamanan',
+    'select_all'               => 'Pilih semua',
+    'select_all_in_group'      => 'Pilih semua dalam grup',
+    'select_level'             => 'Pilih tingkat',
+    'send_reset_link'          => 'Kirim tautan reset',
+    'sending'                  => 'Mengirim...',
+    'show_password'            => 'Tampilkan kata sandi',
+    'sign_in'                  => 'Masuk',
+    'sign_out'                 => 'Keluar',
+    'signed_in_as'             => 'Masuk sebagai',
+    'signing_in'               => 'Sedang masuk...',
+    'status'                   => 'Status',
 
     // T
     'theme'        => 'Tema',
@@ -138,7 +163,11 @@ return [
     'theme_system' => 'Sistem',
 
     // U
-    'unlock' => 'Buka kunci',
-    'user'   => 'Pengguna',
-    'users'  => 'Pengguna',
+    'unit'        => 'Unit',
+    'unit_level'  => 'Tingkat unit',
+    'unit_levels' => 'Tingkat unit',
+    'units'       => 'Unit',
+    'unlock'      => 'Buka kunci',
+    'user'        => 'Pengguna',
+    'users'       => 'Pengguna',
 ];

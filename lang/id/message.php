@@ -230,6 +230,7 @@ return [
                 'in_use'    => 'Peran ini diberikan kepada :count pengguna. Hapus peran dari pengguna tersebut sebelum menghapusnya.',
                 'protected' => 'Peran ini dilindungi dan tidak dapat dihapus.',
                 'success'   => 'Peran berhasil dihapus.',
+                'title'     => 'Hapus peran',
             ],
 
             // E
@@ -262,6 +263,103 @@ return [
         ],
 
         // U
+        'unit_levels' => [
+            // C
+            'create' => [
+                'subtitle' => 'Tentukan tingkat organisasi seperti departemen, divisi, atau tim.',
+                'title'    => 'Buat tingkat unit',
+            ],
+
+            // D
+            'delete' => [
+                'confirm' => 'Hapus tingkat unit ":name"? Tindakan ini tidak dapat dibatalkan.',
+                'in_use'  => 'Tingkat unit ini digunakan oleh :count unit. Pindahkan atau hapus unit tersebut sebelum menghapusnya.',
+                'success' => 'Tingkat unit berhasil dihapus.',
+                'title'   => 'Hapus tingkat unit',
+            ],
+
+            // E
+            'edit' => [
+                'subtitle' => 'Perbarui kode, nama, deskripsi, dan urutan tingkat.',
+                'title'    => 'Ubah tingkat unit',
+            ],
+
+            // I
+            'index' => [
+                'description' => 'Tentukan tingkat organisasi yang dapat dimiliki unit.',
+                'empty'       => 'Belum ada tingkat unit yang dibuat.',
+                'title'       => 'Manajemen tingkat unit',
+            ],
+
+            // P
+            'position_hint' => 'Angka lebih kecil tampil lebih dulu.',
+
+            // S
+            'store' => [
+                'success' => 'Tingkat unit berhasil dibuat.',
+            ],
+
+            // U
+            'update' => [
+                'success' => 'Tingkat unit berhasil diperbarui.',
+            ],
+        ],
+
+        // U
+        'units' => [
+            // C
+            'create' => [
+                'subtitle' => 'Tambahkan unit, pilih tingkat dan induknya, lalu berikan anggota.',
+                'title'    => 'Buat unit',
+            ],
+
+            // D
+            'delete' => [
+                'children' => 'Unit ini memiliki :count unit anak. Pindahkan atau hapus unit tersebut sebelum menghapus unit ini.',
+                'confirm'  => 'Hapus unit ":name"? Tindakan ini tidak dapat dibatalkan.',
+                'in_use'   => 'Unit ini memiliki :count anggota. Hapus mereka sebelum menghapus unit ini.',
+                'success'  => 'Unit berhasil dihapus.',
+                'title'    => 'Hapus unit',
+            ],
+
+            // E
+            'edit' => [
+                'subtitle' => 'Perbarui detail unit, hierarki, dan anggotanya.',
+                'title'    => 'Ubah unit',
+            ],
+
+            // F
+            'form' => [
+                'level_hint'   => 'Pilih tingkat organisasi untuk unit ini.',
+                'members_hint' => 'Pilih pengguna yang menjadi anggota unit ini.',
+                'no_users'     => 'Belum ada pengguna yang dapat ditambahkan.',
+                'parent_hint'  => 'Biarkan kosong untuk menjadikannya unit tingkat teratas.',
+            ],
+
+            // I
+            'index' => [
+                'description' => 'Kelola unit organisasi, hierarki, dan anggotanya.',
+                'empty'       => 'Tidak ada unit yang cocok dengan pencarian Anda.',
+                'title'       => 'Manajemen unit',
+            ],
+
+            // S
+            'store' => [
+                'success' => 'Unit berhasil dibuat.',
+            ],
+
+            // U
+            'update' => [
+                'success' => 'Unit berhasil diperbarui.',
+            ],
+
+            // V
+            'validation' => [
+                'parent_invalid' => 'Unit induk yang dipilih akan membuat perulangan dalam hierarki.',
+            ],
+        ],
+
+        // U
         'users' => [
             // C
             'create' => [
@@ -276,6 +374,7 @@ return [
                 'self'                 => 'Anda tidak dapat menghapus akun Anda sendiri.',
                 'success'              => 'Pengguna berhasil dihapus.',
                 'super_admin_required' => 'Hanya super admin yang dapat menghapus akun super admin.',
+                'title'                => 'Hapus pengguna',
             ],
 
             // E
@@ -312,7 +411,9 @@ return [
             'super_admin_required' => 'Hanya super admin yang dapat mengelola peran super admin.',
 
             // U
-            'unlock' => [
+            'units_empty' => 'Belum ada unit yang dibuat.',
+            'units_hint'  => 'Pilih unit tempat pengguna ini berada.',
+            'unlock'      => [
                 'not_locked' => 'Akun ini tidak terkunci.',
                 'success'    => 'Akun berhasil dibuka kuncinya.',
             ],

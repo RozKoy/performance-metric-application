@@ -49,6 +49,8 @@ class UpdateUserRequest extends FormRequest
             ],
             'roles'   => ['required', 'array', 'min:1'],
             'roles.*' => ['string', Rule::exists('roles', 'id')],
+            'units'   => ['array'],
+            'units.*' => ['uuid', Rule::exists('units', 'id')->whereNull('deleted_at')],
         ];
     }
 }

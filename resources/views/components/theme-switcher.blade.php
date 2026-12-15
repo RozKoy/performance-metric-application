@@ -4,7 +4,7 @@
 
 <x-ui.dropdown width="w-44">
     <x-slot:trigger>
-        <x-ui.button x-bind:aria-label="'{{ __('word.theme') }}'" @click="open = ! open" variant="ghost" size="icon">
+        <x-ui.button @click="open = ! open" :aria-label="__('word.theme')" variant="ghost" size="icon">
             <x-lucide-sun class="h-4 w-4" x-show="$store.theme.value === 'light'" x-cloak />
             <x-lucide-moon class="h-4 w-4" x-show="$store.theme.value === 'dark'" x-cloak />
             <x-lucide-monitor class="h-4 w-4" x-show="$store.theme.value === 'system'" x-cloak />

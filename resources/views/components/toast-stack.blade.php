@@ -23,7 +23,7 @@
 
                 <p class="flex-1 text-sm leading-5" x-text="toast.message"></p>
 
-                <button type="button" class="text-muted-foreground hover:bg-accent hover:text-accent-foreground -mr-1 -mt-1 grid h-7 w-7 shrink-0 cursor-pointer place-items-center rounded-md transition-colors" aria-label="{{ __('word.close') }}" @click="remove(toast.id)">
+                <button type="button" class="text-muted-foreground hover:bg-accent hover:text-accent-foreground -mr-1 -mt-1 grid h-7 w-7 shrink-0 cursor-pointer place-items-center rounded-md transition-colors" data-tooltip="{{ __('word.close') }}" aria-label="{{ __('word.close') }}" @click="remove(toast.id)">
                     <x-lucide-x class="h-4 w-4" />
                 </button>
             </div>

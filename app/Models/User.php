@@ -88,6 +88,14 @@ class User extends Authenticatable
     }
 
     /**
+     * Get the units assigned to the user.
+     */
+    public function units(): BelongsToMany
+    {
+        return $this->belongsToMany(Unit::class, 'unit_user');
+    }
+
+    /**
      * Determine if the user has the given role.
      */
     public function hasRole(string $slug): bool

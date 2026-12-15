@@ -7,7 +7,7 @@
 @endphp
 
 <x-ui.card class="p-6">
-    <form class="space-y-6" action="{{ $role ? route('management.roles.update', $role) : route('management.roles.store') }}" method="POST">
+    <form class="space-y-6" action="{{ $role ? route('management.roles.update', $role) : route('management.roles.store') }}" x-data="{ submitting: false }" @submit="submitting = true" method="POST">
         @csrf
 
         @if ($role)
@@ -21,13 +21,13 @@
         @endif
 
         <div class="grid gap-5 sm:grid-cols-2">
-            <x-ui.field name="name" :label="__('word.name')">
-                <x-ui.input id="name" type="text" name="name" value="{{ old('name', $role?->name) }}" placeholder="{{ __('word.name') }}" autofocus :invalid="$errors->has('name')" />
+            <x-ui.field name="name" required :label="__('word.name')">
+                <x-ui.input id="name" type="text" name="name" value="{{ old('name', $role?->name) }}" placeholder="{{ __('word.name') }}" x-bind:readonly="submitting" autofocus :invalid="$errors->has('name')" />
             </x-ui.field>
         </div>
 
         <x-ui.field name="description" :label="__('word.description')">
-            <x-ui.textarea id="description" name="description" placeholder="{{ __('word.description') }}" rows="3" :invalid="$errors->has('description')">{{ old('description', $role?->description) }}</x-ui.textarea>
+            <x-ui.textarea id="description" name="description" placeholder="{{ __('word.description') }}" x-bind:readonly="submitting" rows="3" :invalid="$errors->has('description')">{{ old('description', $role?->description) }}</x-ui.textarea>
         </x-ui.field>
 
         <div class="space-y-3" x-data="{
@@ -39,7 +39,7 @@
                     this.selected.filter((value) => !values.includes(value));
             },
             groupChecked(values) { return values.length > 0 && values.every((value) => this.selected.includes(value)); },
-        }">
+        }" x-bind:class="submitting ? 'pointer-events-none opacity-60' : ''">
             <div class="flex flex-wrap items-start justify-between gap-3">
                 <div>
                     <h2 class="text-sm font-semibold">{{ __('word.permissions') }}</h2>
@@ -93,9 +93,11 @@
                 {{ __('word.cancel') }}
             </x-ui.button>
 
-            <x-ui.button type="submit" class="gap-2">
-                <x-lucide-save class="h-4 w-4" />
-                {{ __('word.save') }}
+            <x-ui.button type="submit" class="gap-2" x-bind:disabled="submitting">
+                <x-lucide-loader-circle class="h-4 w-4 animate-spin" x-show="submitting" x-cloak />
+                <x-lucide-save class="h-4 w-4" x-show="! submitting" />
+                <span x-show="! submitting">{{ __('word.save') }}</span>
+                <span x-show="submitting" x-cloak>{{ __('word.saving') }}</span>
             </x-ui.button>
         </div>
     </form>

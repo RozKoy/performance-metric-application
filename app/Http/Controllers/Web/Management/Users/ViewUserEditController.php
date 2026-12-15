@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Web\Management\Users;
 
 use App\Models\Role;
+use App\Models\Unit;
 use App\Models\User;
 use Illuminate\View\View;
 use App\Http\Controllers\Controller;
@@ -21,11 +22,12 @@ class ViewUserEditController extends Controller
                 ->with('error', __('message.management.users.super_admin_required'));
         }
 
-        $user->load('roles');
+        $user->load(['roles', 'units']);
 
         return view('management.users.edit', [
             'user'  => $user,
             'roles' => Role::query()->orderBy('name')->get(),
+            'units' => Unit::query()->with('level')->orderedByLevel()->get(),
         ]);
     }
 }

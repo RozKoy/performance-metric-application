@@ -34,6 +34,7 @@ class ActionUserStoreController extends Controller
         ]);
 
         $user->roles()->sync($validated['roles']);
+        $user->units()->sync($validated['units'] ?? []);
 
         $user->sendAccountActivationNotification();
 

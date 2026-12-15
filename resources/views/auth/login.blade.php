@@ -16,13 +16,13 @@
         <form class="space-y-5" action="{{ route('login') }}" x-data="{ submitting: false }" @submit="submitting = true" method="POST">
             @csrf
 
-            <x-ui.field name="email" :label="__('word.email')">
+            <x-ui.field name="email" required :label="__('word.email')">
                 <x-ui.input id="email" type="text" name="email" value="{{ old('email') }}" placeholder="{{ __('word.email_placeholder') }}" autocomplete="username" x-bind:readonly="submitting" autofocus :invalid="$errors->has('email')" />
             </x-ui.field>
 
             <x-ui.field name="password">
                 <div class="flex items-center justify-between gap-4">
-                    <x-ui.label for="password">{{ __('word.password') }}</x-ui.label>
+                    <x-ui.label for="password" required>{{ __('word.password') }}</x-ui.label>
 
                     <a href="{{ route('password.request') }}" class="text-muted-foreground hover:text-foreground cursor-pointer text-sm font-medium underline-offset-4 transition-colors hover:underline">
                         {{ __('word.forgot_password') }}

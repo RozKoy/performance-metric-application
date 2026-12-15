@@ -14,7 +14,7 @@
         <div class="flex min-h-screen flex-col lg:pl-64">
             <header class="bg-background/90 sticky top-0 z-30 border-b backdrop-blur">
                 <div class="flex h-16 items-center gap-3 px-4 sm:px-6 lg:px-8">
-                    <x-ui.button class="lg:hidden" x-bind:aria-label="'{{ __('word.open_menu') }}'" @click="sidebarOpen = true" variant="ghost" size="icon">
+                    <x-ui.button class="lg:hidden" @click="sidebarOpen = true" :aria-label="__('word.open_menu')" variant="ghost" size="icon">
                         <x-lucide-menu class="h-5 w-5" />
                     </x-ui.button>
 
@@ -44,11 +44,12 @@
 
                             <div class="bg-border -mx-1 my-1 h-px"></div>
 
-                            <form action="{{ route('logout') }}" method="POST">
+                            <form action="{{ route('logout') }}" x-data="{ submitting: false }" @submit="submitting = true" method="POST">
                                 @csrf
 
-                                <x-ui.dropdown-item type="submit" class="text-destructive hover:bg-destructive/10 hover:text-destructive focus:bg-destructive/10 focus:text-destructive">
-                                    <x-lucide-log-out class="h-4 w-4" />
+                                <x-ui.dropdown-item type="submit" class="text-destructive hover:bg-destructive/10 hover:text-destructive focus:bg-destructive/10 focus:text-destructive" x-bind:disabled="submitting">
+                                    <x-lucide-loader-circle class="h-4 w-4 animate-spin" x-show="submitting" x-cloak />
+                                    <x-lucide-log-out class="h-4 w-4" x-show="! submitting" />
                                     <span>{{ __('word.sign_out') }}</span>
                                 </x-ui.dropdown-item>
                             </form>

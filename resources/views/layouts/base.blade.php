@@ -34,6 +34,7 @@
 
 <body class="bg-background text-foreground min-h-full font-sans antialiased">
     <x-toast-stack />
+    <x-ui.tooltip-layer />
 
     @yield('content')
 

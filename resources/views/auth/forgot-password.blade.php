@@ -21,7 +21,7 @@
         <form class="space-y-5" action="{{ route('password.email') }}" x-data="{ submitting: false }" @submit="submitting = true" method="POST">
             @csrf
 
-            <x-ui.field name="email" :label="__('word.email')">
+            <x-ui.field name="email" required :label="__('word.email')">
                 <x-ui.input id="email" type="text" name="email" value="{{ old('email') }}" placeholder="{{ __('word.email_placeholder') }}" autocomplete="username" x-bind:readonly="submitting" autofocus :invalid="$errors->has('email')" />
             </x-ui.field>
 

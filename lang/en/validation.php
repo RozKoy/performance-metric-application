@@ -227,14 +227,20 @@ return [
     */
 
     'attributes' => [
+        'code'                  => 'code',
         'description'           => 'description',
         'email'                 => 'email address',
         'name'                  => 'name',
+        'parent_id'             => 'parent unit',
         'password'              => 'password',
         'password_confirmation' => 'password confirmation',
         'permissions'           => 'permissions',
+        'position'              => 'position',
         'roles'                 => 'roles',
         'token'                 => 'reset token',
+        'unit_level_id'         => 'level',
+        'units'                 => 'units',
+        'users'                 => 'members',
     ],
 
 ];

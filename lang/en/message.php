@@ -230,6 +230,7 @@ return [
                 'in_use'    => 'This role is assigned to :count user(s). Remove it from those users before deleting it.',
                 'protected' => 'This role is protected and cannot be deleted.',
                 'success'   => 'Role deleted successfully.',
+                'title'     => 'Delete role',
             ],
 
             // E
@@ -262,6 +263,103 @@ return [
         ],
 
         // U
+        'unit_levels' => [
+            // C
+            'create' => [
+                'subtitle' => 'Define an organization level such as department, division, or team.',
+                'title'    => 'Create unit level',
+            ],
+
+            // D
+            'delete' => [
+                'confirm' => 'Delete the ":name" unit level? This action cannot be undone.',
+                'in_use'  => 'This unit level is used by :count unit(s). Reassign or remove those units before deleting it.',
+                'success' => 'Unit level deleted successfully.',
+                'title'   => 'Delete unit level',
+            ],
+
+            // E
+            'edit' => [
+                'subtitle' => 'Update the level code, name, description, and order.',
+                'title'    => 'Edit unit level',
+            ],
+
+            // I
+            'index' => [
+                'description' => 'Define the organization levels that units can belong to.',
+                'empty'       => 'No unit levels have been created yet.',
+                'title'       => 'Unit level management',
+            ],
+
+            // P
+            'position_hint' => 'Lower numbers appear first.',
+
+            // S
+            'store' => [
+                'success' => 'Unit level created successfully.',
+            ],
+
+            // U
+            'update' => [
+                'success' => 'Unit level updated successfully.',
+            ],
+        ],
+
+        // U
+        'units' => [
+            // C
+            'create' => [
+                'subtitle' => 'Add a unit, choose its level and parent, and assign members.',
+                'title'    => 'Create unit',
+            ],
+
+            // D
+            'delete' => [
+                'children' => 'This unit has :count child unit(s). Move or delete them before deleting this unit.',
+                'confirm'  => 'Delete the ":name" unit? This action cannot be undone.',
+                'in_use'   => 'This unit has :count member(s). Remove them before deleting this unit.',
+                'success'  => 'Unit deleted successfully.',
+                'title'    => 'Delete unit',
+            ],
+
+            // E
+            'edit' => [
+                'subtitle' => 'Update the unit details, hierarchy, and members.',
+                'title'    => 'Edit unit',
+            ],
+
+            // F
+            'form' => [
+                'level_hint'   => 'Choose the organization level this unit belongs to.',
+                'members_hint' => 'Select the users that belong to this unit.',
+                'no_users'     => 'No users are available to assign yet.',
+                'parent_hint'  => 'Leave empty to make this a top-level unit.',
+            ],
+
+            // I
+            'index' => [
+                'description' => 'Manage your organization units, their hierarchy, and members.',
+                'empty'       => 'No units match your search.',
+                'title'       => 'Unit management',
+            ],
+
+            // S
+            'store' => [
+                'success' => 'Unit created successfully.',
+            ],
+
+            // U
+            'update' => [
+                'success' => 'Unit updated successfully.',
+            ],
+
+            // V
+            'validation' => [
+                'parent_invalid' => 'The selected parent unit would create a loop in the hierarchy.',
+            ],
+        ],
+
+        // U
         'users' => [
             // C
             'create' => [
@@ -276,6 +374,7 @@ return [
                 'self'                 => 'You cannot delete your own account.',
                 'success'              => 'User deleted successfully.',
                 'super_admin_required' => 'Only a super admin can delete a super admin account.',
+                'title'                => 'Delete user',
             ],
 
             // E
@@ -312,7 +411,9 @@ return [
             'super_admin_required' => 'Only a super admin can manage the super admin role.',
 
             // U
-            'unlock' => [
+            'units_empty' => 'No units have been created yet.',
+            'units_hint'  => 'Select the units this user belongs to.',
+            'unlock'      => [
                 'not_locked' => 'This account is not locked.',
                 'success'    => 'Account unlocked successfully.',
             ],

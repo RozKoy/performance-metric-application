@@ -5,10 +5,7 @@
 @section('app-content')
     <div class="mx-auto max-w-3xl space-y-6">
         <div>
-            <a href="{{ route('management.users.index') }}" class="text-muted-foreground hover:text-foreground inline-flex cursor-pointer items-center gap-1.5 text-sm transition-colors">
-                <x-lucide-arrow-left class="h-4 w-4" />
-                {{ __('message.management.users.index.title') }}
-            </a>
+            <x-ui.breadcrumb :items="[['label' => __('word.dashboard'), 'url' => route('dashboard')], ['label' => __('word.users'), 'url' => route('management.users.index')], ['label' => __('message.management.users.edit.title')]]" />
 
             <h1 class="mt-2 text-2xl font-semibold tracking-tight">
                 {{ __('message.management.users.edit.title') }}

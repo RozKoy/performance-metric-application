@@ -22,6 +22,22 @@ final class Permissions
 
     public const USERS_UNLOCK = 'users.unlock';
 
+    public const UNIT_LEVELS_VIEW = 'unit_levels.view';
+
+    public const UNIT_LEVELS_CREATE = 'unit_levels.create';
+
+    public const UNIT_LEVELS_UPDATE = 'unit_levels.update';
+
+    public const UNIT_LEVELS_DELETE = 'unit_levels.delete';
+
+    public const UNITS_VIEW = 'units.view';
+
+    public const UNITS_CREATE = 'units.create';
+
+    public const UNITS_UPDATE = 'units.update';
+
+    public const UNITS_DELETE = 'units.delete';
+
     /**
      * Get every permission grouped by the feature it belongs to.
      *
@@ -35,6 +51,18 @@ final class Permissions
                 self::ROLES_CREATE,
                 self::ROLES_UPDATE,
                 self::ROLES_DELETE,
+            ],
+            'unit_levels' => [
+                self::UNIT_LEVELS_VIEW,
+                self::UNIT_LEVELS_CREATE,
+                self::UNIT_LEVELS_UPDATE,
+                self::UNIT_LEVELS_DELETE,
+            ],
+            'units' => [
+                self::UNITS_VIEW,
+                self::UNITS_CREATE,
+                self::UNITS_UPDATE,
+                self::UNITS_DELETE,
             ],
             'users' => [
                 self::USERS_VIEW,

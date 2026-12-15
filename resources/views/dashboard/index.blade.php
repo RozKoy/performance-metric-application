@@ -5,8 +5,8 @@
 @section('app-content')
     <div class="space-y-8">
         <div>
-            <p class="text-muted-foreground text-sm font-medium">{{ __('word.overview') }}</p>
-            <h1 class="mt-1 text-3xl font-semibold tracking-tight">{{ __('message.dashboard.title') }}</h1>
+            <x-ui.breadcrumb :items="[['label' => __('word.dashboard')]]" />
+            <h1 class="mt-2 text-3xl font-semibold tracking-tight">{{ __('message.dashboard.title') }}</h1>
             <p class="text-muted-foreground mt-2 text-sm">
                 {{ __('message.dashboard.subtitle', ['name' => auth()->user()->name]) }}
             </p>
@@ -54,11 +54,12 @@
                     </div>
                 </div>
 
-                <form action="{{ route('logout') }}" method="POST">
+                <form action="{{ route('logout') }}" x-data="{ submitting: false }" @submit="submitting = true" method="POST">
                     @csrf
 
-                    <x-ui.button type="submit" class="gap-2" variant="outline">
-                        <x-lucide-log-out class="h-4 w-4" />
+                    <x-ui.button type="submit" class="gap-2" x-bind:disabled="submitting" variant="outline">
+                        <x-lucide-loader-circle class="h-4 w-4 animate-spin" x-show="submitting" x-cloak />
+                        <x-lucide-log-out class="h-4 w-4" x-show="! submitting" />
                         {{ __('word.sign_out') }}
                     </x-ui.button>
                 </form>

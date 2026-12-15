@@ -227,14 +227,20 @@ return [
     */
 
     'attributes' => [
+        'code'                  => 'kode',
         'description'           => 'deskripsi',
         'email'                 => 'alamat email',
         'name'                  => 'nama',
+        'parent_id'             => 'unit induk',
         'password'              => 'kata sandi',
         'password_confirmation' => 'konfirmasi kata sandi',
         'permissions'           => 'izin',
+        'position'              => 'urutan',
         'roles'                 => 'peran',
         'token'                 => 'token reset',
+        'unit_level_id'         => 'tingkat unit',
+        'units'                 => 'unit',
+        'users'                 => 'anggota',
     ],
 
 ];

@@ -96,6 +96,118 @@ window.resetTokenCountdown = (expiresAt) => ({
     },
 });
 
+window.tooltipLayer = () => ({
+    visible: false,
+    text: "",
+    top: -9999,
+    left: -9999,
+    activeTarget: null,
+
+    init() {
+        this.onPointerOver = (event) => {
+            const target = event.target.closest?.("[data-tooltip]");
+
+            if (!target || target === this.activeTarget) {
+                return;
+            }
+
+            this.show(target);
+        };
+
+        this.onPointerOut = (event) => {
+            const target = event.target.closest?.("[data-tooltip]");
+
+            if (!target || target !== this.activeTarget) {
+                return;
+            }
+
+            if (event.relatedTarget && target.contains(event.relatedTarget)) {
+                return;
+            }
+
+            this.hide();
+        };
+
+        this.onFocusIn = (event) => {
+            const target = event.target.closest?.("[data-tooltip]");
+
+            if (target) {
+                this.show(target);
+            }
+        };
+
+        this.onFocusOut = (event) => {
+            const target = event.target.closest?.("[data-tooltip]");
+
+            if (target && target === this.activeTarget) {
+                this.hide();
+            }
+        };
+
+        this.onKeydown = (event) => {
+            if (event.key === "Escape") {
+                this.hide();
+            }
+        };
+
+        this.onScroll = () => this.hide();
+
+        document.addEventListener("pointerover", this.onPointerOver);
+        document.addEventListener("pointerout", this.onPointerOut);
+        document.addEventListener("pointerdown", this.onScroll);
+        document.addEventListener("click", this.onScroll);
+        document.addEventListener("focusin", this.onFocusIn);
+        document.addEventListener("focusout", this.onFocusOut);
+        document.addEventListener("keydown", this.onKeydown);
+        window.addEventListener("scroll", this.onScroll, true);
+        window.addEventListener("resize", this.onScroll);
+    },
+
+    show(target) {
+        const text = target.getAttribute("data-tooltip");
+
+        if (!text) {
+            return;
+        }
+
+        this.activeTarget = target;
+        this.text = text;
+        this.visible = true;
+
+        this.$nextTick(() => {
+            const tooltip = this.$refs.tooltip;
+
+            if (!tooltip) {
+                return;
+            }
+
+            const rect = target.getBoundingClientRect();
+            const tooltipRect = tooltip.getBoundingClientRect();
+            const margin = 8;
+            let top = rect.top - tooltipRect.height - margin;
+
+            if (top < margin) {
+                top = rect.bottom + margin;
+            }
+
+            let left = rect.left + rect.width / 2 - tooltipRect.width / 2;
+
+            left = Math.min(
+                Math.max(left, margin),
+                window.innerWidth - tooltipRect.width - margin,
+            );
+
+            this.top = top;
+            this.left = left;
+        });
+    },
+
+    hide() {
+        this.visible = false;
+        this.activeTarget = null;
+    },
+});
+
 Alpine.store("theme", {
     value: "system",
 

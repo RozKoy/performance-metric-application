@@ -3,6 +3,7 @@
     'size' => 'default',
     'type' => 'button',
     'href' => null,
+    'tooltip' => null,
 ])
 
 @php
@@ -22,15 +23,17 @@
         'icon' => 'h-9 w-9',
     ];
 
+    $tooltip ??= $size === 'icon' ? $attributes->get('aria-label') : null;
+
     $classes = ['inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors', 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background', 'disabled:pointer-events-none disabled:opacity-50', $variants[$variant] ?? $variants['default'], $sizes[$size] ?? $sizes['default']];
 @endphp
 
 @if ($href)
-    <a href="{{ $href }}" {{ $attributes->class($classes) }}>
+    <a href="{{ $href }}" @if ($tooltip) data-tooltip="{{ $tooltip }}" @endif {{ $attributes->class($classes) }}>
         {{ $slot }}
     </a>
 @else
-    <button type="{{ $type }}" {{ $attributes->class($classes) }}>
+    <button type="{{ $type }}" @if ($tooltip) data-tooltip="{{ $tooltip }}" @endif {{ $attributes->class($classes) }}>
         {{ $slot }}
     </button>
 @endif

@@ -65,11 +65,11 @@
                         <span class="font-medium">{{ old('email', $email) }}</span>
                     </div>
 
-                    <x-ui.field name="password" :label="__('word.new_password')" :hint="__('word.password_requirements')">
+                    <x-ui.field name="password" required :label="__('word.new_password')" :hint="__('word.password_requirements')">
                         <x-ui.password-input id="password" name="password" placeholder="{{ __('word.new_password_placeholder') }}" autocomplete="new-password" x-bind:readonly="submitting" x-bind:disabled="expired" />
                     </x-ui.field>
 
-                    <x-ui.field name="password_confirmation" :label="__('word.password_confirmation')">
+                    <x-ui.field name="password_confirmation" required :label="__('word.password_confirmation')">
                         <x-ui.password-input id="password_confirmation" name="password_confirmation" placeholder="{{ __('word.confirm_password_placeholder') }}" autocomplete="new-password" x-bind:readonly="submitting" x-bind:disabled="expired" />
                     </x-ui.field>
 
