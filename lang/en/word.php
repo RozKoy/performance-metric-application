@@ -19,6 +19,9 @@ return [
     'activate_account' => 'Activate account',
     'activating'       => 'Activating...',
     'active'           => 'Active',
+    'all_roles'        => 'All roles',
+    'all_statuses'     => 'All statuses',
+    'all_unit_levels'  => 'All unit levels',
     'app_name'         => 'Performance Metric',
 
     // B
@@ -141,6 +144,7 @@ return [
     'saving'                   => 'Saving...',
     'search'                   => 'Search',
     'search_placeholder'       => 'Search users...',
+    'search_roles_placeholder' => 'Search roles by name or description...',
     'search_units_placeholder' => 'Search units by code or name...',
     'searching'                => 'Searching...',
     'security'                 => 'Security',

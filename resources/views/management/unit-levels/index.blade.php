@@ -86,5 +86,7 @@
                 </table>
             </div>
         </x-ui.card>
+
+        {{ $unitLevels->links('pagination.app') }}
     </div>
 @endsection

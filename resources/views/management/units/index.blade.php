@@ -31,13 +31,20 @@
                 <x-ui.input type="text" name="search" class="pl-9" value="{{ $search }}" placeholder="{{ __('word.search_units_placeholder') }}" x-bind:readonly="submitting" />
             </div>
 
+            <x-ui.select name="level" class="w-full sm:w-48" x-bind:class="submitting ? 'pointer-events-none opacity-60' : ''">
+                <option value="">{{ __('word.all_unit_levels') }}</option>
+                @foreach ($levels as $level)
+                    <option value="{{ $level->id }}" @selected($levelFilter === $level->id)>{{ $level->name }}</option>
+                @endforeach
+            </x-ui.select>
+
             <x-ui.button type="submit" class="gap-2" x-bind:disabled="submitting" variant="outline">
                 <x-lucide-loader-circle class="h-4 w-4 animate-spin" x-show="submitting" x-cloak />
                 <span x-show="! submitting">{{ __('word.search') }}</span>
                 <span x-show="submitting" x-cloak>{{ __('word.searching') }}</span>
             </x-ui.button>
 
-            @if ($search !== '')
+            @if ($search !== '' || $levelFilter !== '')
                 <x-ui.button :href="route('management.units.index')" variant="ghost">
                     {{ __('word.clear') }}
                 </x-ui.button>

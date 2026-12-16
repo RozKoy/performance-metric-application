@@ -2,6 +2,19 @@
 
 > AI-maintained project log. Group entries by date (`YYYY-MM-DD`), newest first. Keep entries factual and never store secrets or private data. See `.ai/RULES.md`.
 
+## 2026-12-16
+
+### Management list filters and pagination
+
+- Role management: added a search filter matching role name and description. The role list now paginates 10 per page and preserves the query string.
+- User management: added role and status filters beside the existing search. The role filter is validated against existing role IDs; the status filter accepts only `active` / `inactive`.
+- Unit management: added a unit level filter beside the existing search.
+- Fixed the user role/status and unit level filter selects: they used `x-bind:disabled="submitting"`, so the dropdown values were omitted from the GET query when the form submitted. They now use a non-disabling `pointer-events-none opacity-60` loading style instead.
+- Unit level management now paginates 10 per page.
+- Added EN/ID word keys `all_roles`, `all_statuses`, `all_unit_levels`, and `search_roles_placeholder`.
+- Expanded seed data while keeping `firstOrCreate` idempotency: `RbacSeeder` now seeds 13 roles (10 added), `UnitLevelSeeder` 12 levels (8 added), and `UnitSeeder` 25 units (20 added) with parent hierarchy.
+- Verified with `composer format`, `php artisan view:cache`, PHP syntax checks, and `npm run build`. `composer test` still fails only on the pre-existing stock `tests/Feature/ExampleTest.php`, which expects `/` to return 200 but receives the auth redirect. Seeders were not run because no database access was requested.
+
 ## 2026-12-15
 
 ### Unit management

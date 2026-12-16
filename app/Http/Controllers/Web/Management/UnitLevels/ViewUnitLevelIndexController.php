@@ -17,7 +17,8 @@ class ViewUnitLevelIndexController extends Controller
             ->withCount('units')
             ->orderBy('position')
             ->orderBy('name')
-            ->get();
+            ->paginate(10)
+            ->withQueryString();
 
         return view('management.unit-levels.index', [
             'unitLevels' => $unitLevels,

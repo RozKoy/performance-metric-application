@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Web\Management\Units;
 
 use App\Models\Unit;
+use App\Models\UnitLevel;
 use Illuminate\View\View;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
@@ -16,6 +17,17 @@ class ViewUnitIndexController extends Controller
     {
         $search = trim((string) $request->query('search', ''));
 
+        $levels = UnitLevel::query()
+            ->orderBy('position')
+            ->orderBy('name')
+            ->get();
+
+        $levelFilter = trim((string) $request->query('level', ''));
+
+        if (!$levels->contains('id', $levelFilter)) {
+            $levelFilter = '';
+        }
+
         $units = Unit::query()
             ->with(['level', 'parent'])
             ->withCount('users')
@@ -25,13 +37,18 @@ class ViewUnitIndexController extends Controller
                         ->orWhere('name', 'like', "%{$search}%");
                 });
             })
+            ->when($levelFilter !== '', function ($query) use ($levelFilter): void {
+                $query->where('unit_level_id', $levelFilter);
+            })
             ->orderBy('name')
             ->paginate(10)
             ->withQueryString();
 
         return view('management.units.index', [
-            'units'  => $units,
-            'search' => $search,
+            'units'       => $units,
+            'levels'      => $levels,
+            'search'      => $search,
+            'levelFilter' => $levelFilter,
         ]);
     }
 }

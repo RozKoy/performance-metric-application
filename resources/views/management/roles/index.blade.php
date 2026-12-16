@@ -25,6 +25,25 @@
             @endcan
         </div>
 
+        <form class="flex flex-wrap items-center gap-2" action="{{ route('management.roles.index') }}" x-data="{ submitting: false }" @submit="submitting = true" method="GET">
+            <div class="relative w-full sm:max-w-xs">
+                <x-lucide-search class="text-muted-foreground pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2" />
+                <x-ui.input type="text" name="search" class="pl-9" value="{{ $search }}" placeholder="{{ __('word.search_roles_placeholder') }}" x-bind:readonly="submitting" />
+            </div>
+
+            <x-ui.button type="submit" class="gap-2" x-bind:disabled="submitting" variant="outline">
+                <x-lucide-loader-circle class="h-4 w-4 animate-spin" x-show="submitting" x-cloak />
+                <span x-show="! submitting">{{ __('word.search') }}</span>
+                <span x-show="submitting" x-cloak>{{ __('word.searching') }}</span>
+            </x-ui.button>
+
+            @if ($search !== '')
+                <x-ui.button :href="route('management.roles.index')" variant="ghost">
+                    {{ __('word.clear') }}
+                </x-ui.button>
+            @endif
+        </form>
+
         <x-ui.card class="overflow-hidden">
             <div class="overflow-x-auto">
                 <table class="w-full text-left text-sm">
@@ -108,5 +127,7 @@
                 </table>
             </div>
         </x-ui.card>
+
+        {{ $roles->links('pagination.app') }}
     </div>
 @endsection

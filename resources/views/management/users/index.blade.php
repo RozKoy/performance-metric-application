@@ -31,13 +31,26 @@
                 <x-ui.input type="text" name="search" class="pl-9" value="{{ $search }}" placeholder="{{ __('word.search_placeholder') }}" x-bind:readonly="submitting" />
             </div>
 
+            <x-ui.select name="role" class="w-full sm:w-48" x-bind:class="submitting ? 'pointer-events-none opacity-60' : ''">
+                <option value="">{{ __('word.all_roles') }}</option>
+                @foreach ($roles as $role)
+                    <option value="{{ $role->id }}" @selected($roleFilter === $role->id)>{{ $role->name }}</option>
+                @endforeach
+            </x-ui.select>
+
+            <x-ui.select name="status" class="w-full sm:w-44" x-bind:class="submitting ? 'pointer-events-none opacity-60' : ''">
+                <option value="">{{ __('word.all_statuses') }}</option>
+                <option value="{{ \App\Models\User::STATUS_ACTIVE }}" @selected($statusFilter === \App\Models\User::STATUS_ACTIVE)>{{ __('word.active') }}</option>
+                <option value="{{ \App\Models\User::STATUS_INACTIVE }}" @selected($statusFilter === \App\Models\User::STATUS_INACTIVE)>{{ __('word.inactive') }}</option>
+            </x-ui.select>
+
             <x-ui.button type="submit" class="gap-2" x-bind:disabled="submitting" variant="outline">
                 <x-lucide-loader-circle class="h-4 w-4 animate-spin" x-show="submitting" x-cloak />
                 <span x-show="! submitting">{{ __('word.search') }}</span>
                 <span x-show="submitting" x-cloak>{{ __('word.searching') }}</span>
             </x-ui.button>
 
-            @if ($search !== '')
+            @if ($search !== '' || $roleFilter !== '' || $statusFilter !== '')
                 <x-ui.button :href="route('management.users.index')" variant="ghost">
                     {{ __('word.clear') }}
                 </x-ui.button>

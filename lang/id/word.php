@@ -19,6 +19,9 @@ return [
     'activate_account' => 'Aktifkan akun',
     'activating'       => 'Mengaktifkan...',
     'active'           => 'Aktif',
+    'all_roles'        => 'Semua peran',
+    'all_statuses'     => 'Semua status',
+    'all_unit_levels'  => 'Semua tingkat unit',
     'app_name'         => 'Performance Metric',
 
     // B
@@ -141,6 +144,7 @@ return [
     'saving'                   => 'Menyimpan...',
     'search'                   => 'Cari',
     'search_placeholder'       => 'Cari pengguna...',
+    'search_roles_placeholder' => 'Cari peran berdasarkan nama atau deskripsi...',
     'search_units_placeholder' => 'Cari unit berdasarkan kode atau nama...',
     'searching'                => 'Mencari...',
     'security'                 => 'Keamanan',
